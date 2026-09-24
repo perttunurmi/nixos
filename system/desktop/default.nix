@@ -62,6 +62,7 @@
   };
 
   users.users.${username}.packages = with pkgs; [
+    bitwarden-desktop
     zotero
     speedcrunch
     python3
