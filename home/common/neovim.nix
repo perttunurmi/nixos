@@ -4,13 +4,10 @@
 }:
 {
   home.packages = with pkgs; [
-    devenv
     lua
     asm-lsp
     codespell
     gotools
-    prettierd
-    prettier
     stylua
     ruff
     pyright
@@ -20,15 +17,5 @@
     rust-analyzer
     nixd
     nil
-    clang
-    clang-uml
-    clang-manpages
-    clang-tools
-    tree-sitter
-
-    gh
-    git
-    cargo
-    nodejs_24
   ];
 }
