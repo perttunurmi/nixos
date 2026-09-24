@@ -14,6 +14,7 @@
     ./agenix.nix
     ./overlays.nix
     ./settings.nix
+    ./dev.nix
 
     ./users/perttu/default.nix
     ./users/root/default.nix
