@@ -1,19 +1,17 @@
-{ pkgs, ... }: {
-  imports = [
-  ];
-
-  environment.defaultPackages = with pkgs; [
+{
+  username,
+  pkgs,
+  ...
+}:
+{
+  users.users.${username}.packages = with pkgs; [
     opencode
     jujutsu
     gh
-    git
     nodejs_latest
     prettierd
     prettier
     cargo
-    man-pages
-    vim
-    tldr
     gcc
     clang
     clang-uml

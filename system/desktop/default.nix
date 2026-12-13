@@ -68,7 +68,6 @@
     bitwarden-desktop
     zotero
     speedcrunch
-    python3
     sioyek
     testdisk
     gparted
@@ -78,6 +77,11 @@
     zed-editor-fhs
     obsidian
     discord
+    brave
+    google-chrome
+    vlc
+    pavucontrol
+    pulsemixer
   ];
 
   programs.steam.enable = true;

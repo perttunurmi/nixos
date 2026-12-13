@@ -1,6 +1,5 @@
 {
   config,
-  pkgs,
   ...
 }:
 let
@@ -9,13 +8,6 @@ let
   cache = config.xdg.cacheHome;
 in
 {
-  imports = [
-    ./packages.nix
-    ./neovim.nix
-  ];
-
-  home.packages = with pkgs; [ coreutils ];
-
   home.sessionPath = [
     "$HOME/.local/bin"
     "$HOME/bin"

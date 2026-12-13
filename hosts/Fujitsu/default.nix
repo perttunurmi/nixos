@@ -1,5 +1,4 @@
 {
-  pkgs,
   lib,
   username,
   ...
@@ -55,10 +54,6 @@
   };
 
   nixpkgs.config.allowUnfree = lib.mkDefault true;
-  environment.systemPackages = with pkgs; [
-    cargo
-    neovim
-  ];
 
   services.openssh.enable = lib.mkDefault true;
 

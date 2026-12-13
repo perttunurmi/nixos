@@ -1,12 +1,5 @@
 { pkgs, ... }:
 {
-  home.packages = with pkgs; [
-    vlc
-    pavucontrol
-    pulsemixer
-    feh
-  ];
-
   programs = {
     mpv = {
       enable = true;
