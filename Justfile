@@ -29,8 +29,9 @@ rebuild-impure host="$(hostname)":
 
 [group('build')]
 update-rebuild host="$(hostname)":
-    sudo just update-all
-    sudo just rebuild {{ host }}
+    just update-all
+    just check
+    just rebuild {{ host }}
 
 [group('build')]
 rebuild-remote config="$(hostname)" host="$(hostname)" user="$(whoami)":
@@ -71,8 +72,6 @@ optimise:
 
 [group('update')]
 update-all:
-    sudo nix-channel --update
-    sudo nix-channel --list
     nix flake update
 
 [group('utils')]
