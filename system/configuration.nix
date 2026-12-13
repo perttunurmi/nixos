@@ -2,7 +2,6 @@
 {
   imports = [
     ./common/default.nix
-    ./services/syncthing.nix
   ];
 
   services.openssh = {
