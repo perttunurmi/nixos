@@ -1,137 +1,15 @@
 { pkgs, ... }:
 {
   programs.nix-ld = {
-    # enable = true;
-    enable = false;
+    enable = true;
 
-    # libraries = with pkgs; [
-    #   clangStdenv
-    #   libcxx
-    #   clang-tools
-    #   SDL
-    #   SDL2
-    #   SDL2_image
-    #   SDL2_mixer
-    #   SDL2_ttf
-    #   SDL_image
-    #   SDL_mixer
-    #   SDL_ttf
-    #   alsa-lib
-    #   at-spi2-atk
-    #   at-spi2-core
-    #   atk
-    #   bzip2
-    #   cairo
-    #   cups
-    #   curlWithGnuTls
-    #   dbus
-    #   dbus-glib
-    #   desktop-file-utils
-    #   e2fsprogs
-    #   expat
-    #   flac
-    #   fontconfig
-    #   freeglut
-    #   freetype
-    #   fribidi
-    #   fuse
-    #   fuse3
-    #   gdk-pixbuf
-    #   glew110
-    #   glib
-    #   gmp
-    #   gst_all_1.gst-plugins-base
-    #   gst_all_1.gst-plugins-ugly
-    #   gst_all_1.gstreamer
-    #   harfbuzz
-    #   icu
-    #   keyutils.lib
-    #   libGL
-    #   libGLU
-    #   libcaca
-    #   libcanberra
-    #   libcap
-    #   libclang.lib
-    #   libdbusmenu
-    #   libdrm
-    #   libgcrypt
-    #   libgpg-error
-    #   libidn
-    #   libjack2
-    #   libjpeg
-    #   libmikmod
-    #   libogg
-    #   libpng12
-    #   libpulseaudio
-    #   librsvg
-    #   libsamplerate
-    #   libthai
-    #   libtheora
-    #   libtiff
-    #   libudev0-shim
-    #   libusb1
-    #   libuuid
-    #   libvdpau
-    #   libvorbis
-    #   libvpx
-    #   libxcrypt-legacy
-    #   libxkbcommon
-    #   libxml2
-    #   mesa
-    #   nspr
-    #   nss
-    #   openssl
-    #   p11-kit
-    #   pango
-    #   pixman
-    #   speex
-    #   stdenv.cc.cc
-    #   stdenv.cc.cc.lib
-    #   libz
-    #   tbb
-    #   udev
-    #   vulkan-loader
-    #   wayland
-    #   libICE
-    #   libSM
-    #   libX11
-    #   libXScrnSaver
-    #   libXcomposite
-    #   libXcursor
-    #   libXdamage
-    #   libXext
-    #   libXfixes
-    #   libXft
-    #   libXi
-    #   libXinerama
-    #   libXmu
-    #   libXrandr
-    #   libXrender
-    #   libXt
-    #   libXtst
-    #   libXxf86vm
-    #   libpciaccess
-    #   libxcb
-    #   xcbutil
-    #   xcbutilimage
-    #   xcbutilkeysyms
-    #   xcbutilrenderutil
-    #   xcbutilwm
-    #   xkeyboardconfig
-    #   xz
-    #   zlib
-    #   fltk
-    #   glui
-    #   faac
-    #   faad2
-    #   glew
-    #   glfw
-    #   glm
-    #   SDL2_net
-    #   SDL2_gfx
-    #   SDL2_sound
-    #   jdk25
-    # ];
+    libraries = with pkgs; [
+      stdenv.cc.cc
+      zlib
+      zstd
+      openssl
+      curl
+    ];
   };
 
   programs.appimage.enable = true;
