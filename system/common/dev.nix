@@ -25,5 +25,6 @@
     uv
     tree-sitter
     devenv
+    vscode.fhs
   ];
 }

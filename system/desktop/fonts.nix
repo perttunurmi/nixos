@@ -15,7 +15,7 @@
       proggyfonts
 
       ubuntu-classic
-      vazir-fonts
+      vazirmatn
 
       nerd-fonts.symbols-only
       nerd-fonts.fira-code

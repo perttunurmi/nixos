@@ -60,6 +60,7 @@ in
   programs = {
     bash.enable = true;
     fzf.enable = true;
+    fzf.historyWidget.command = "";
     zoxide = {
       enable = true;
       options = [

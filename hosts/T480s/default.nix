@@ -14,8 +14,8 @@
     ./hardware/throttled.nix
     ./hardware/thinkfan.nix
 
-    ./hardware/nvidia.nix
-    # ./hardware/disable_nvidia.nix
+    #./hardware/nvidia.nix
+    ./hardware/disable_nvidia.nix
     ./hardware/disable_touchscreen.nix
 
     ../../system/desktop/default.nix
@@ -36,7 +36,6 @@
 
     # Enable "Silent boot"
     consoleLogLevel = 3;
-    initrd.verbose = false;
     kernelParams = [
       "quiet"
       "splash"

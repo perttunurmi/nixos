@@ -59,6 +59,11 @@
     '';
   };
 
+  # For Zotero
+  nixpkgs.config.permittedInsecurePackages = [
+    "firefox-esr-140-bin-unwrapped-140.17.0esr"
+  ];
+
   users.users.${username}.packages = with pkgs; [
     bitwarden-desktop
     zotero
@@ -109,8 +114,8 @@
   services = {
     dbus = {
       enable = true;
-      packages = [ pkgs.gcr ];
-      implementation = "broker";
+      # packages = [ pkgs.gcr ];
+      # implementation = "broker";
     };
 
     geoclue2.enable = true;
