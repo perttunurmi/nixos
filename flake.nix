@@ -9,9 +9,6 @@
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
-    nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
-
     agenix.url = "github:ryantm/agenix";
     agenix.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -25,7 +22,6 @@
       self,
       nixpkgs,
       home-manager,
-      nixos-wsl,
       stylix,
       agenix,
       secrets,
@@ -38,7 +34,6 @@
             {
               hostPath,
               username ? "perttu",
-              wsl ? false,
               server ? false,
               desktop ? false,
               extraSpecialArgs ? { },
@@ -46,7 +41,6 @@
             let
               specialArgs = {
                 inherit username;
-                inherit wsl;
                 inherit server;
                 inherit desktop;
                 inherit agenix;
@@ -61,15 +55,6 @@
               modules = [
                 agenix.nixosModules.default
                 stylix.nixosModules.stylix
-                nixos-wsl.nixosModules.default
-                {
-                  wsl.enable = wsl;
-                  wsl.defaultUser = "${username}";
-                  wsl.docker-desktop.enable = wsl;
-                  wsl.startMenuLaunchers = false;
-                  wsl.interop.register = wsl;
-                  wsl.ssh-agent.enable = wsl;
-                }
                 hostPath
                 home-manager.nixosModules.home-manager
                 {
@@ -87,12 +72,6 @@
             hostPath = ./hosts/T480s;
             extraSpecialArgs = { inherit inputs; };
             desktop = true;
-          };
-
-          nixos = mkHost {
-            hostPath = ./hosts/WSL;
-            extraSpecialArgs = { inherit inputs; };
-            wsl = true;
           };
 
           Fujitsu = mkHost {

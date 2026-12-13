@@ -34,7 +34,7 @@
   services.xserver.videoDrivers = [
     "intel"
     "modesetting"
-    "nvidia"
+    # "nvidia"
   ];
 
   hardware.graphics.enable = lib.mkDefault true;

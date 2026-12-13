@@ -17,8 +17,6 @@
 
   networking.hostName = "Fujitsu";
 
-  services.nfs.server.enable = true;
-
   boot.kernel.sysctl = {
     "net.ipv4.ip_forward" = 1;
     "net.ipv4.conf.all.src_valid_mark" = 1;
