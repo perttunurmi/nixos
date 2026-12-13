@@ -114,8 +114,8 @@
   services = {
     dbus = {
       enable = true;
-      # packages = [ pkgs.gcr ];
-      # implementation = "broker";
+      packages = [ pkgs.dconf ];
+      implementation = "broker";
     };
 
     geoclue2.enable = true;
@@ -125,19 +125,11 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
-
-      # use the example session manager (no others are packaged yet so this is enabled by default,
-      # no need to redefine it in your config for now)
-      #media-session.enable = true;
     };
 
     # https://wiki.nixos.org/wiki/MTP
     # Mount, trash, and other functionalities
-    gvfs = {
-      enable = true;
-      # package = lib.mkForce pkgs.gnome.gvfs;
-    };
+    gvfs.enable = true;
     blueman.enable = true;
     udev.packages = with pkgs; [ gnome-settings-daemon ];
   };
@@ -150,26 +142,6 @@
     ];
     wantedBy = [ "default.target" ];
     serviceConfig.ExecStart = "${pkgs.bluez}/bin/mpris-proxy";
-  };
-  networking.firewall = rec {
-    allowedTCPPortRanges = [
-      {
-        from = 1714;
-        to = 1764;
-      }
-    ];
-    allowedUDPPortRanges = allowedTCPPortRanges;
-
-    allowedTCPPorts = [
-      57621
-      24800
-    ];
-    allowedUDPPorts = [
-      5353
-      24800
-      53
-      67
-    ];
   };
 
   services.gnome.gnome-keyring.enable = true;

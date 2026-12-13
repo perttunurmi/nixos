@@ -13,13 +13,15 @@
       rofi-calc
     ];
 
-    modes = [
-      "drun"
-      "window"
-      "emoji"
-      "calc"
-    ];
+    settings = {
+      modes = [
+        "drun"
+        "window"
+        "emoji"
+        "calc"
+      ];
 
-    font = lib.mkForce "${pkgs.nerd-fonts.fira-mono} 14";
+      font = lib.mkForce "${pkgs.nerd-fonts.fira-mono} 14";
+    };
   };
 }

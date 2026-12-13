@@ -30,9 +30,7 @@
       efi.canTouchEfiVariables = true;
     };
 
-    plymouth = {
-      enable = true;
-    };
+    plymouth.enable = true;
 
     # Enable "Silent boot"
     consoleLogLevel = 3;
