@@ -4,6 +4,13 @@
     throttled
   ];
 
+  # Throttled 0.13 apparently needs UPower to watch AC/battery state, and it doesn't handle UPower being absent.
+  services.upower.enable = true;
+  systemd.services.throttled = {
+    after = [ "upower.service" ];
+    wants = [ "upower.service" ];
+  };
+
   services.throttled = {
     enable = true;
     extraConfig = ''
