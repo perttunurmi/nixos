@@ -7,7 +7,6 @@
   imports = [
     ./hardware-configuration.nix
     ../../system/configuration.nix
-    ../../system/services/docker.nix
   ];
 
   boot.loader.grub.enable = true;
@@ -51,6 +50,11 @@
       "wheel"
       "docker"
     ];
+  };
+
+  virtualisation.docker = {
+    enable = true;
+    enableOnBoot = true;
   };
 
   nixpkgs.config.allowUnfree = lib.mkDefault true;

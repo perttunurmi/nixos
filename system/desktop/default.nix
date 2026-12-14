@@ -13,6 +13,8 @@
     ./services/keyd.nix
     ./services/xserver.nix
 
+    ./services/docker.nix
+
     ./udev/wooting.nix
   ];
 

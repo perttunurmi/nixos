@@ -19,7 +19,6 @@
     ./hardware/disable_touchscreen.nix
 
     ../../system/desktop/default.nix
-    ../../system/services/docker.nix
   ];
 
   boot = {
