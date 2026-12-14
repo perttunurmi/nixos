@@ -8,7 +8,6 @@
   # https://nixos.wiki/wiki/Nvidia
 
   boot.initrd.kernelModules = [ "nvidia" ];
-  boot.extraModulePackages = [ config.boot.kernelPackages.nvidia_x11 ];
 
   environment.systemPackages = with pkgs; [
     cudatoolkit
@@ -32,7 +31,6 @@
   # virtualisation.docker.rootless.daemon.settings.features.cdi = true;
 
   services.xserver.videoDrivers = [
-    "intel"
     "modesetting"
     "nvidia"
   ];
