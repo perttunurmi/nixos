@@ -3,5 +3,6 @@
     enable = true;
     smartmon.enable = true;
     environmentFile = /home/perttu/.beszel-agent;
+    openFirewall = true;
   };
 }
