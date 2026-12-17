@@ -13,7 +13,7 @@
     agenix.inputs.nixpkgs.follows = "nixpkgs";
 
     secrets = {
-      url = "git@github.com:perttunurmi/secrets.git";
+      url = "git+ssh://git@github.com/perttunurmi/secrets.git";
       flake = false;
     };
   };
