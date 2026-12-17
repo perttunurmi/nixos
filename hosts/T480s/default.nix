@@ -15,15 +15,13 @@
     ./hardware/thinkfan.nix
 
     ./hardware/nvidia.nix
-    # ./hardware/disable_nvidia.nix
-    ./hardware/disable_touchscreen.nix
+    #./hardware/disable_nvidia.nix
+    # ./hardware/disable_touchscreen.nix
 
     ../../system/desktop/default.nix
-    ../../system/services/docker.nix
   ];
 
   boot = {
-    kernelPackages = pkgs.linuxPackages_latest;
     initrd.luks.devices."luks-3a99b308-6f51-4953-b4e0-68d4dc1e6af4".device =
       "/dev/disk/by-uuid/3a99b308-6f51-4953-b4e0-68d4dc1e6af4";
     loader = {
@@ -31,13 +29,10 @@
       efi.canTouchEfiVariables = true;
     };
 
-    plymouth = {
-      enable = true;
-    };
+    plymouth.enable = true;
 
     # Enable "Silent boot"
     consoleLogLevel = 3;
-    initrd.verbose = false;
     kernelParams = [
       "quiet"
       "splash"

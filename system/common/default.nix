@@ -8,10 +8,15 @@
 }:
 {
   imports = [
+    ./ld.nix
+
     ./packages.nix
     ./agenix.nix
     ./overlays.nix
     ./settings.nix
+    ./dev.nix
+
+    ./services/beszel-agent.nix
 
     ./users/perttu/default.nix
     ./users/root/default.nix

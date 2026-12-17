@@ -2,7 +2,6 @@
 {
   imports = [
     ./programs/rofi.nix
-    ./programs/sioyek.nix
     ./media.nix
     ./xdg.nix
   ];
@@ -40,10 +39,4 @@
       };
     };
   };
-
-  home.packages = with pkgs; [
-    brave
-    firefox
-    google-chrome
-  ];
 }

@@ -1,6 +1,4 @@
-{
-  ...
-}:
+{ pkgs, ... }:
 let
   systems = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPKIPf9KexBLaGjyn6ydyV3opUOA0TsTTXasxlZPyJmF"
@@ -31,6 +29,36 @@ in
       openssh.authorizedKeys.keys = systems;
     };
   };
+
+  users.users.perttu.packages = with pkgs; [
+    magic-wormhole
+    stow
+    alacritty
+    neovim
+    just
+    delta
+    nixfmt
+    nixfmt-tree
+    deadnix
+    trash-cli
+    ripgrep
+    eza
+    bat
+    fd
+    lua
+    asm-lsp
+    codespell
+    gotools
+    stylua
+    ruff
+    pyright
+    bash-language-server
+    lua-language-server
+    typescript-language-server
+    rust-analyzer
+    nixd
+    nil
+  ];
 
   # systemd.tmpfiles.rules = [
   #   "f+ /var/lib/AccountsService/users/perttu  0600 root root - [User]\\nIcon=/var/lib/AccountsService/icons/perttu\\n"

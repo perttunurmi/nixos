@@ -1,11 +1,5 @@
 { pkgs, ... }:
 {
-  home.packages = with pkgs; [
-    pavucontrol
-    pulsemixer
-    feh
-  ];
-
   programs = {
     mpv = {
       enable = true;

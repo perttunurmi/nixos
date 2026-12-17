@@ -13,9 +13,9 @@
     ./services/keyd.nix
     ./services/xserver.nix
 
-    ./udev/wooting.nix
+    ./services/docker.nix
 
-    ./ld.nix
+    ./udev/wooting.nix
   ];
 
   services.fwupd.enable = lib.mkDefault true;
@@ -27,8 +27,6 @@
     touchpad.tapping = lib.mkDefault false;
     # services.libinput.touchpad.clickMethod = "buttonareas";
   };
-
-  programs.chromium.enable = true;
 
   services.flatpak.enable = true;
 
@@ -61,9 +59,15 @@
     '';
   };
 
+  # For Zotero
+  nixpkgs.config.permittedInsecurePackages = [
+    "firefox-esr-140-bin-unwrapped-140.17.0esr"
+  ];
+
   users.users.${username}.packages = with pkgs; [
+    bitwarden-desktop
+    zotero
     speedcrunch
-    python3
     sioyek
     testdisk
     gparted
@@ -73,9 +77,12 @@
     zed-editor-fhs
     obsidian
     discord
+    brave
+    firefox
+    vlc
+    pavucontrol
+    pulsemixer
   ];
-
-  programs.steam.enable = true;
 
   # Whether to enable the RealtimeKit system service, which hands out
   # realtime scheduling priority to user processes on demand.
@@ -109,7 +116,7 @@
   services = {
     dbus = {
       enable = true;
-      packages = [ pkgs.gcr ];
+      packages = [ pkgs.dconf ];
       implementation = "broker";
     };
 
@@ -120,19 +127,11 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
-
-      # use the example session manager (no others are packaged yet so this is enabled by default,
-      # no need to redefine it in your config for now)
-      #media-session.enable = true;
     };
 
     # https://wiki.nixos.org/wiki/MTP
     # Mount, trash, and other functionalities
-    gvfs = {
-      enable = true;
-      # package = lib.mkForce pkgs.gnome.gvfs;
-    };
+    gvfs.enable = true;
     blueman.enable = true;
     udev.packages = with pkgs; [ gnome-settings-daemon ];
   };
@@ -145,26 +144,6 @@
     ];
     wantedBy = [ "default.target" ];
     serviceConfig.ExecStart = "${pkgs.bluez}/bin/mpris-proxy";
-  };
-  networking.firewall = rec {
-    allowedTCPPortRanges = [
-      {
-        from = 1714;
-        to = 1764;
-      }
-    ];
-    allowedUDPPortRanges = allowedTCPPortRanges;
-
-    allowedTCPPorts = [
-      57621
-      24800
-    ];
-    allowedUDPPorts = [
-      5353
-      24800
-      53
-      67
-    ];
   };
 
   services.gnome.gnome-keyring.enable = true;

@@ -1,6 +1,5 @@
 {
   config,
-  pkgs,
   ...
 }:
 let
@@ -9,14 +8,6 @@ let
   cache = config.xdg.cacheHome;
 in
 {
-  imports = [
-    ./packages.nix
-    ./neovim.nix
-    ./starship.nix
-  ];
-
-  home.packages = with pkgs; [ coreutils ];
-
   home.sessionPath = [
     "$HOME/.local/bin"
     "$HOME/bin"
@@ -51,15 +42,16 @@ in
     mv = "mv -i";
     zi = "cdi";
 
-    ls = "eza --icons=auto";
-    ll = "eza -l --icons=auto --git --git-repos";
-    la = "eza -a --icons=auto --git";
-    lla = "eza -la --icons=auto --git --git-repos";
+    ls = "eza";
+    ll = "eza -l";
+    la = "eza -a";
+    lla = "eza -la";
   };
 
   programs = {
     bash.enable = true;
     fzf.enable = true;
+    fzf.historyWidget.command = "";
     zoxide = {
       enable = true;
       options = [

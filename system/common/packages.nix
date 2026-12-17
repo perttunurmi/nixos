@@ -3,7 +3,6 @@
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
-    magic-wormhole
     tldr
     libsecret
     unzip
@@ -12,9 +11,9 @@
     btop
     vim
     wget
-    stow
     curl
     git
     lm_sensors
+    man-pages
   ];
 }

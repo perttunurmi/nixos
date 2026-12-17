@@ -2,7 +2,6 @@
 {
   imports = [
     ./common/default.nix
-    ./services/syncthing.nix
   ];
 
   services.openssh = {
@@ -16,4 +15,6 @@
       PermitRootLogin = "prohibit-password";
     };
   };
+
+  environment.enableAllTerminfo = true;
 }

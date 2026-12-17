@@ -1,5 +1,4 @@
 {
-  pkgs,
   lib,
   username,
   ...
@@ -15,21 +14,6 @@
   boot.loader.grub.useOSProber = true;
 
   networking.hostName = "Fujitsu";
-
-  virtualisation.docker = {
-    enable = true;
-    enableOnBoot = true;
-  };
-
-  services.syncthing = {
-    enable = true;
-    openDefaultPorts = true;
-    user = "${username}";
-    configDir = "/home/${username}/.config/syncthing";
-    dataDir = "/home/${username}/share";
-  };
-
-  services.nfs.server.enable = true;
 
   boot.kernel.sysctl = {
     "net.ipv4.ip_forward" = 1;
@@ -68,17 +52,14 @@
     ];
   };
 
+  virtualisation.docker = {
+    enable = true;
+    enableOnBoot = true;
+  };
+
   nixpkgs.config.allowUnfree = lib.mkDefault true;
-  environment.systemPackages = with pkgs; [
-    cargo
-    neovim
-    vim
-    wget
-    git
-  ];
 
   services.openssh.enable = lib.mkDefault true;
-  networking.firewall.enable = lib.mkDefault true;
 
   system.stateVersion = "25.05";
 }
