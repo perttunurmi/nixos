@@ -28,8 +28,6 @@
     # services.libinput.touchpad.clickMethod = "buttonareas";
   };
 
-  programs.chromium.enable = true;
-
   services.flatpak.enable = true;
 
   xdg = {
@@ -80,13 +78,11 @@
     obsidian
     discord
     brave
-    google-chrome
+    firefox
     vlc
     pavucontrol
     pulsemixer
   ];
-
-  programs.steam.enable = true;
 
   # Whether to enable the RealtimeKit system service, which hands out
   # realtime scheduling priority to user processes on demand.

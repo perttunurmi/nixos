@@ -5,8 +5,6 @@
 }:
 {
   users.users.${username}.packages = with pkgs; [
-    opencode
-    jujutsu
     gh
     nodejs_latest
     prettierd
