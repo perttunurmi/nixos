@@ -9,6 +9,8 @@
   home.sessionVariables = {
   };
 
+  xresources.extraConfig = "Xft.dpi: 96";
+
   stylix = {
     enable = true;
     targets.neovim.enable = false;

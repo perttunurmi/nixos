@@ -68,7 +68,12 @@
   };
 
   hardware.nvidia.prime = {
-    sync.enable = true;
+    sync.enable = false; # Not compatible with offload mode
+
+    offload = {
+      enable = true;
+      enableOffloadCmd = true;
+    };
 
     # Bus ID of the Intel GPU. You can find it using lspci, either under 3D or VGA
     intelBusId = "PCI:0:2:0";
