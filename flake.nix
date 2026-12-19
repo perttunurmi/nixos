@@ -79,6 +79,12 @@
             extraSpecialArgs = { inherit inputs; };
             server = true;
           };
+
+          T450 = mkHost {
+            hostPath = ./hosts/T450;
+            extraSpecialArgs = { inherit inputs; };
+            server = true;
+          };
         };
     };
 }

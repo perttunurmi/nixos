@@ -1,15 +1,19 @@
 {
   username,
   desktop,
+  server,
   lib,
   ...
 }:
 {
-  imports = [
+  imports =  if !server then [
     ./users/${username}/default.nix
     ./common/default.nix
   ]
-  ++ (lib.optionals desktop [ ./desktop/default.nix ]);
+  ++ (lib.optionals desktop [ ./desktop/default.nix ]) 
+  else [
+    ./common/default.nix
+  ];
 
   home = {
     inherit username;
