@@ -14,26 +14,16 @@
     ./agenix.nix
     ./overlays.nix
     ./settings.nix
+
     ./dev.nix
 
+    ./services/tailscale.nix
     ./services/beszel-agent.nix
 
     ./users/perttu/default.nix
     ./users/root/default.nix
   ]
   ++ (if desktop then [ ./theming/stylix.nix ] else [ ]);
-
-  services.tailscale.enable = true;
-
-  systemd.services.tailscaled.serviceConfig.Environment = [
-    "TS_DEBUG_FIREWALL_MODE=nftables"
-  ];
-
-  networking.firewall = {
-    trustedInterfaces = [ "tailscale0" ];
-    allowedUDPPorts = [ config.services.tailscale.port ];
-    checkReversePath = "loose";
-  };
 
   boot.supportedFilesystems = [ "nfs" ];
 

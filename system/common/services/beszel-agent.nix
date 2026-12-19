@@ -21,6 +21,6 @@ in
     enable = true;
     smartmon.enable = true;
     environmentFile = config.age.secrets.beszel-agent.path;
-    openFirewall = true;
+    openFirewall = false;
   };
 }
