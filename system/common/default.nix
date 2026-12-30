@@ -26,6 +26,8 @@
   ++ (if desktop then [ ./theming/stylix.nix ] else [ ]);
 
   boot.supportedFilesystems = [ "nfs" ];
+  
+  services.davfs2.enable = true; # tailscale drive
 
   programs.bash.enable = true;
   users.defaultUserShell = pkgs.bash;
