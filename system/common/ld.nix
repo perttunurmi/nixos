@@ -9,6 +9,8 @@
       zstd
       openssl
       curl
+      libsecret
+      glib
     ];
   };
 

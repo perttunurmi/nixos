@@ -34,6 +34,7 @@
       ".vscode"
       ".vs"
       ".env"
+      ".Trash-1000"
     ];
   };
 

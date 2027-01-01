@@ -4,7 +4,12 @@
   ...
 }:
 {
+  programs.devenv.enable = true;
+
   users.users.${username}.packages = with pkgs; [
+    github-copilot-cli
+    github-copilot-app
+    devcontainer
     gh
     nodejs_latest
     prettierd
@@ -20,7 +25,6 @@
     python3
     uv
     tree-sitter
-    devenv
     vscode.fhs
   ];
 }
